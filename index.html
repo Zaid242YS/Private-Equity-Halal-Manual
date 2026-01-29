@@ -1,0 +1,1969 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Manual - Shariah-Compliant Private Real Estate Equity Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #1a365d;
+            --primary-medium: #2c5282;
+            --primary-light: #4a90e2;
+            --white: #ffffff;
+            --light-gray: #f7fafc;
+            --medium-gray: #e2e8f0;
+            --text-dark: #2d3748;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --info: #4299e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: var(--text-dark);
+            background: var(--light-gray);
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 100%);
+            color: var(--white);
+            padding: 3rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .bismillah {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .toc {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--primary-medium);
+        }
+
+        .toc h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .toc ul {
+            list-style: none;
+        }
+
+        .toc ul li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--medium-gray);
+        }
+
+        .toc ul li:last-child {
+            border-bottom: none;
+        }
+
+        .toc a {
+            color: var(--primary-medium);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .toc a:hover {
+            color: var(--primary-dark);
+        }
+
+        .section {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--primary-medium);
+            font-size: 2rem;
+        }
+
+        .section h3 {
+            color: var(--primary-medium);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .section h4 {
+            color: var(--primary-dark);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        .info-box {
+            background: #e6f2ff;
+            border-left: 4px solid var(--info);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+
+        .info-box strong {
+            color: var(--primary-dark);
+        }
+
+        .warning-box {
+            background: #fff5e6;
+            border-left: 4px solid var(--warning);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+
+        .warning-box strong {
+            color: var(--warning);
+        }
+
+        .success-box {
+            background: #e6f9f0;
+            border-left: 4px solid var(--success);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+
+        .success-box strong {
+            color: var(--success);
+        }
+
+        .step-list {
+            counter-reset: step-counter;
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .step-list li {
+            counter-increment: step-counter;
+            margin: 1rem 0;
+            padding-left: 3rem;
+            position: relative;
+        }
+
+        .step-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: var(--primary-medium);
+            color: var(--white);
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .feature-card {
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-top: 4px solid var(--primary-medium);
+        }
+
+        .feature-card h4 {
+            color: var(--primary-dark);
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        .screenshot-placeholder {
+            background: var(--medium-gray);
+            border: 2px dashed var(--primary-medium);
+            padding: 3rem;
+            text-align: center;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            color: var(--primary-medium);
+            font-style: italic;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        table th {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--medium-gray);
+        }
+
+        table tr:hover {
+            background: var(--light-gray);
+        }
+
+        .formula {
+            background: var(--light-gray);
+            padding: 1rem;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            border-left: 4px solid var(--primary-medium);
+        }
+
+        .quick-tip {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-medium) 100%);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .quick-tip::before {
+            content: "💡 ";
+            font-size: 1.2rem;
+        }
+
+        .footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer p {
+            margin: 0.5rem 0;
+        }
+
+        .print-btn {
+            background: var(--primary-medium);
+            color: var(--white);
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .print-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        @media print {
+            .header, .print-btn, .footer {
+                display: none;
+            }
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .glossary-term {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        ul, ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+
+        ul li, ol li {
+            margin: 0.5rem 0;
+        }
+
+        code {
+            background: var(--light-gray);
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: var(--primary-dark);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .navigation-buttons {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: var(--primary-medium);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        @media print {
+            .navigation-buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navigation-buttons">
+        <button class="nav-btn" onclick="scrollToTop()" title="Back to Top">↑</button>
+        <button class="nav-btn" onclick="window.print()" title="Print Manual">🖨</button>
+    </div>
+
+    <header class="header">
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="bismillah">Bismillah Ar-Rahman Ar-Raheem</div>
+        <h1>User Manual</h1>
+        <p>Shariah-Compliant Private Real Estate Equity Platform</p>
+        <p style="font-size: 1rem; margin-top: 0.5rem;">Version 1.0 | The Balanced Middle Path Academy, LLC</p>
+    </header>
+
+    <div class="container">
+        <button class="print-btn" onclick="window.print()">📄 Print This Manual</button>
+
+        <!-- Table of Contents -->
+        <div class="toc" id="toc">
+            <h2>📚 Table of Contents</h2>
+            <ul>
+                <li><a href="#introduction">1. Introduction & Overview</a></li>
+                <li><a href="#getting-started">2. Getting Started</a></li>
+                <li><a href="#dashboard">3. Dashboard Module</a></li>
+                <li><a href="#calculator">4. Investment Calculator</a></li>
+                <li><a href="#analyzer">5. Property Analyzer</a></li>
+                <li><a href="#partnership">6. Partnership Manager</a></li>
+                <li><a href="#compliance">7. Shariah Compliance Module</a></li>
+                <li><a href="#reports">8. Reports & Analytics</a></li>
+                <li><a href="#education">9. Islamic Finance Education</a></li>
+                <li><a href="#formulas">10. Calculation Formulas</a></li>
+                <li><a href="#troubleshooting">11. Troubleshooting & FAQs</a></li>
+                <li><a href="#glossary">12. Islamic Finance Glossary</a></li>
+                <li><a href="#disclaimer">13. Legal Disclaimer & Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Section 1: Introduction -->
+        <div class="section" id="introduction">
+            <h2>1. Introduction & Overview</h2>
+            
+            <h3>Welcome</h3>
+            <p>Welcome to the <strong>Shariah-Compliant Private Real Estate Equity Platform</strong>, developed by The Balanced Middle Path Academy, LLC. This comprehensive tool is designed to help Muslim investors and entrepreneurs analyze, structure, and manage halal real estate investments in accordance with Islamic finance principles.</p>
+
+            <div class="success-box">
+                <strong>✓ 100% Shariah-Compliant:</strong> All calculations exclude interest (Riba), avoid uncertainty (Gharar), and follow authentic Islamic partnership models (Musharakah and Mudarabah).
+            </div>
+
+            <h3>Purpose of This Platform</h3>
+            <p>This platform serves multiple purposes for halal real estate investors:</p>
+            <ul>
+                <li><strong>Financial Analysis:</strong> Calculate returns, ROI, and profit distributions without any interest-based calculations</li>
+                <li><strong>Partnership Structuring:</strong> Create Musharakah and Mudarabah partnership agreements</li>
+                <li><strong>Compliance Verification:</strong> Ensure investments meet Shariah requirements</li>
+                <li><strong>Zakat Calculation:</strong> Determine religious obligations on real estate investments</li>
+                <li><strong>Documentation:</strong> Generate professional reports and agreements</li>
+                <li><strong>Education:</strong> Learn authentic Islamic finance principles</li>
+            </ul>
+
+            <h3>Who Should Use This Platform?</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>Muslim Investors</h4>
+                    <p>Individuals seeking halal real estate investment opportunities</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Real Estate Professionals</h4>
+                    <p>Agents and brokers serving Muslim clientele</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Financial Advisors</h4>
+                    <p>Professionals providing Shariah-compliant financial guidance</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Entrepreneurs</h4>
+                    <p>Business owners structuring halal real estate partnerships</p>
+                </div>
+            </div>
+
+            <h3>Key Features</h3>
+            <ul>
+                <li>✅ Interest-free (Riba-free) investment calculations</li>
+                <li>✅ Musharakah and Mudarabah partnership modeling</li>
+                <li>✅ Shariah compliance verification checklist</li>
+                <li>✅ Zakat calculator for investment properties</li>
+                <li>✅ Professional report generation</li>
+                <li>✅ Partnership agreement templates</li>
+                <li>✅ Educational resources on Islamic finance</li>
+                <li>✅ Print-ready documentation</li>
+                <li>✅ Data export capabilities</li>
+                <li>✅ No installation required - runs in web browser</li>
+            </ul>
+
+            <div class="warning-box">
+                <strong>⚠️ Important Notice:</strong> This platform provides educational and analytical tools. For formal Shariah certification and legal advice, always consult with qualified Islamic scholars and legal professionals.
+            </div>
+        </div>
+
+        <!-- Section 2: Getting Started -->
+        <div class="section" id="getting-started">
+            <h2>2. Getting Started</h2>
+
+            <h3>System Requirements</h3>
+            <p>The platform is designed to work on any modern device with a web browser:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Requirement</th>
+                        <th>Specification</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Operating System</td>
+                        <td>Windows, macOS, Linux, iOS, Android</td>
+                    </tr>
+                    <tr>
+                        <td>Browser</td>
+                        <td>Chrome, Firefox, Safari, Edge (latest versions)</td>
+                    </tr>
+                    <tr>
+                        <td>Screen Resolution</td>
+                        <td>1024x768 or higher (responsive design)</td>
+                    </tr>
+                    <tr>
+                        <td>Internet Connection</td>
+                        <td>Not required (runs offline)</td>
+                    </tr>
+                    <tr>
+                        <td>Installation</td>
+                        <td>None required</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>How to Launch the Platform</h3>
+            <ol class="step-list">
+                <li>Locate the file <code>shariah_real_estate_equity.html</code> on your computer</li>
+                <li>Double-click the file to open it in your default web browser</li>
+                <li>Alternatively, right-click the file and select "Open with" your preferred browser</li>
+                <li>The platform will load instantly - no installation or internet connection required</li>
+            </ol>
+
+            <div class="quick-tip">
+                <strong>Quick Tip:</strong> Bookmark the HTML file in your browser for easy access, or create a desktop shortcut for one-click launching.
+            </div>
+
+            <h3>User Interface Overview</h3>
+            <p>The platform features a clean, professional interface with seven main modules accessible via navigation tabs:</p>
+
+            <div class="screenshot-placeholder">
+                [Navigation Tab Bar: Dashboard | Investment Calculator | Property Analyzer | Partnership Manager | Shariah Compliance | Reports & Analytics | Islamic Finance Guide]
+            </div>
+
+            <h4>Navigation Tips</h4>
+            <ul>
+                <li>Click any tab to switch between modules</li>
+                <li>Active tab is highlighted in dark blue</li>
+                <li>All input fields show helpful tooltips (hover over ⓘ icons)</li>
+                <li>Results appear instantly after clicking "Calculate" buttons</li>
+                <li>Use the print button to create PDF documentation</li>
+            </ul>
+
+            <h3>First-Time Setup Recommendations</h3>
+            <ol>
+                <li><strong>Review Islamic Finance Guide:</strong> Start with the "Islamic Finance Guide" tab to understand core principles</li>
+                <li><strong>Explore Sample Calculations:</strong> Use the pre-filled values in the Investment Calculator to see how it works</li>
+                <li><strong>Review Compliance Checklist:</strong> Familiarize yourself with Shariah requirements in the Property Analyzer</li>
+                <li><strong>Understand Partnership Models:</strong> Learn the difference between Musharakah and Mudarabah</li>
+                <li><strong>Practice Report Generation:</strong> Generate sample reports to see available documentation</li>
+            </ol>
+
+            <div class="info-box">
+                <strong>Data Privacy:</strong> All calculations are performed locally on your device. No data is transmitted to external servers, ensuring complete privacy and confidentiality of your investment information.
+            </div>
+        </div>
+
+        <!-- Section 3: Dashboard -->
+        <div class="section" id="dashboard">
+            <h2>3. Dashboard Module</h2>
+
+            <h3>Overview</h3>
+            <p>The Dashboard provides a high-level overview of your real estate investment portfolio at a glance. It displays key metrics and current status of your investments.</p>
+
+            <div class="screenshot-placeholder">
+                [Dashboard showing: Total Portfolio Value | Active Investments | Expected Annual Return | Shariah Compliance Status]
+            </div>
+
+            <h3>Dashboard Metrics Explained</h3>
+
+            <h4>Total Portfolio Value</h4>
+            <p>This displays the combined value of all your real estate investments. It updates automatically when you perform calculations in other modules.</p>
+
+            <h4>Active Investments</h4>
+            <p>Shows the number of active investment properties being tracked in the platform.</p>
+
+            <h4>Expected Annual Return</h4>
+            <p>Displays your projected return on investment (ROI) percentage based on rental income and property appreciation, calculated according to Shariah-compliant principles.</p>
+
+            <h4>Shariah Compliance Status</h4>
+            <p>Indicates whether your investments meet Islamic finance requirements:</p>
+            <ul>
+                <li><span style="color: #38a169;">✓ Compliant</span> - All requirements met</li>
+                <li><span style="color: #d69e2e;">⚠ Review Required</span> - Some items need attention</li>
+                <li><span style="color: #e53e3e;">✗ Non-Compliant</span> - Significant issues identified</li>
+            </ul>
+
+            <h3>Using the Dashboard</h3>
+            <ol>
+                <li>The Dashboard loads automatically when you open the platform</li>
+                <li>Metrics update in real-time as you enter data in other modules</li>
+                <li>Use the Dashboard as a quick reference point for your portfolio health</li>
+                <li>Return to the Dashboard anytime by clicking the "Dashboard" tab</li>
+            </ol>
+
+            <div class="quick-tip">
+                <strong>Quick Tip:</strong> The Dashboard is perfect for presentations to potential partners or quick reviews during meetings.
+            </div>
+        </div>
+
+        <!-- Section 4: Investment Calculator -->
+        <div class="section" id="calculator">
+            <h2>4. Investment Calculator</h2>
+
+            <h3>Purpose</h3>
+            <p>The Investment Calculator is the core analytical tool for evaluating Shariah-compliant real estate investments. It calculates returns, profit distributions, and ROI without any interest-based calculations.</p>
+
+            <h3>Step-by-Step Instructions</h3>
+
+            <h4>Step 1: Enter Property Details</h4>
+            <ol class="step-list">
+                <li><strong>Property Purchase Price:</strong> Enter the total acquisition cost (example: $500,000)</li>
+                <li><strong>Expected Monthly Rental Income:</strong> Input projected rent from tenants (example: $3,000)</li>
+                <li><strong>Annual Property Appreciation Rate:</strong> Estimated yearly increase in value (example: 5%)</li>
+                <li><strong>Monthly Operating Expenses:</strong> Include maintenance, taxes, Shariah-compliant insurance (example: $800)</li>
+            </ol>
+
+            <div class="warning-box">
+                <strong>Important:</strong> Only include <strong>halal</strong> operating expenses. Conventional interest-based insurance should be replaced with Takaful (Islamic insurance).
+            </div>
+
+            <h4>Step 2: Select Partnership Model</h4>
+            <p>Choose the appropriate Islamic partnership structure:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Description</th>
+                        <th>Best For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Musharakah</strong></td>
+                        <td>Joint venture where all partners contribute capital and may participate in management</td>
+                        <td>Active investors who want involvement</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mudarabah</strong></td>
+                        <td>Silent partnership - one provides capital, other provides expertise</td>
+                        <td>Passive investors seeking expert management</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Step 3: Define Investment Parameters</h4>
+            <ol class="step-list">
+                <li><strong>Investment Duration:</strong> How many years you plan to hold the property (example: 5 years)</li>
+                <li><strong>Investor Capital Contribution:</strong> Your investment amount (example: $250,000)</li>
+                <li><strong>Managing Partner Contribution:</strong> Partner's capital (example: $250,000)</li>
+            </ol>
+
+            <h4>Step 4: Set Profit-Sharing Ratios</h4>
+            <ol class="step-list">
+                <li><strong>Investor Profit Share:</strong> Your percentage of profits (example: 50%)</li>
+                <li><strong>Managing Partner Profit Share:</strong> Partner's percentage (automatically calculated to total 100%)</li>
+            </ol>
+
+            <div class="info-box">
+                <strong>Shariah Principle:</strong> In Musharakah, profit ratios can differ from capital contributions, but loss sharing must be proportional to capital. In Mudarabah, the capital provider (Rabb al-Mal) bears all financial losses.
+            </div>
+
+            <h4>Step 5: Calculate Results</h4>
+            <ol class="step-list">
+                <li>Review all entries for accuracy</li>
+                <li>Click the <strong>"Calculate Returns"</strong> button</li>
+                <li>Results appear instantly below the form</li>
+            </ol>
+
+            <h3>Understanding Your Results</h3>
+
+            <p>The calculator provides comprehensive results including:</p>
+
+            <h4>Income Analysis</h4>
+            <ul>
+                <li><strong>Monthly Net Income:</strong> Rental income minus operating expenses</li>
+                <li><strong>Annual Net Income:</strong> Monthly net income × 12</li>
+                <li><strong>Total Rental Profit:</strong> Annual net income × investment duration</li>
+            </ul>
+
+            <h4>Property Appreciation</h4>
+            <ul>
+                <li><strong>Property Value After X Years:</strong> Future value based on appreciation rate</li>
+                <li><strong>Total Property Appreciation:</strong> Increase in property value over investment period</li>
+            </ul>
+
+            <h4>Profit Distribution</h4>
+            <ul>
+                <li><strong>Total Combined Profit:</strong> Rental profit + property appreciation</li>
+                <li><strong>Investor Profit Share:</strong> Your portion based on agreed percentage</li>
+                <li><strong>Managing Partner Profit Share:</strong> Partner's portion</li>
+                <li><strong>Investor Total Return:</strong> Your capital + profit share</li>
+                <li><strong>Partner Total Return:</strong> Partner's capital + profit share</li>
+                <li><strong>Investor ROI:</strong> Return on Investment percentage</li>
+                <li><strong>Partner ROI:</strong> Partner's return percentage</li>
+            </ul>
+
+            <div class="success-box">
+                <strong>✓ Shariah Compliance Verified:</strong> All calculations exclude interest (Riba) and follow authentic Islamic partnership principles.
+            </div>
+
+            <h3>Example Calculation</h3>
+            <div class="formula">
+                <strong>Scenario:</strong>
+                - Purchase Price: $500,000
+                - Monthly Rent: $3,000
+                - Operating Expenses: $800
+                - Appreciation Rate: 5% annually
+                - Duration: 5 years
+                - Investor Capital: $250,000 (50%)
+                - Partner Capital: $250,000 (50%)
+                - Profit Share: 60% Investor / 40% Partner
+
+                <strong>Results:</strong>
+                - Monthly Net Income: $2,200
+                - Annual Net Income: $26,400
+                - 5-Year Rental Profit: $132,000
+                - Property Value After 5 Years: $638,141
+                - Total Appreciation: $138,141
+                - Total Profit: $270,141
+                - Investor Profit: $162,085 (60%)
+                - Investor ROI: 64.83%
+            </div>
+
+            <h3>Tips for Accurate Calculations</h3>
+            <ul>
+                <li>Use realistic rental income based on market research</li>
+                <li>Include all Shariah-compliant operating expenses</li>
+                <li>Research historical appreciation rates for your area</li>
+                <li>Consider vacancy periods in rental income projections</li>
+                <li>Update calculations quarterly as market conditions change</li>
+            </ul>
+
+            <div class="quick-tip">
+                <strong>Quick Tip:</strong> Run multiple scenarios with different appreciation rates (conservative, moderate, optimistic) to understand potential outcomes.
+            </div>
+        </div>
+
+        <!-- Section 5: Property Analyzer -->
+        <div class="section" id="analyzer">
+            <h2>5. Property Analyzer</h2>
+
+            <h3>Purpose</h3>
+            <p>The Property Analyzer module helps you conduct Shariah-compliant due diligence on potential investment properties. It includes a comprehensive checklist to verify Islamic finance compliance.</p>
+
+            <h3>Property Information Entry</h3>
+
+            <h4>Required Information</h4>
+            <ol class="step-list">
+                <li><strong>Property Address:</strong> Full street address for documentation</li>
+                <li><strong>Property Type:</strong> Select from residential, commercial (halal only), mixed-use, or land</li>
+                <li><strong>Property Size:</strong> Total square footage</li>
+            </ol>
+
+            <div class="warning-box">
+                <strong>⚠️ Commercial Property Warning:</strong> If selecting "Commercial," ensure ALL tenants and businesses operate 100% halal activities. Properties housing bars, casinos, conventional banks, or other haram businesses are NOT Shariah-compliant.
+            </div>
+
+            <h3>Shariah Compliance Checklist</h3>
+
+            <p>Review and check each item to verify compliance. All 8 items must be checked for full Shariah compliance:</p>
+
+            <h4>1. No Haram Income Sources</h4>
+            <p><strong>Requirement:</strong> Property will NOT generate income from prohibited activities</p>
+            <p><strong>Prohibited Sources Include:</strong></p>
+            <ul>
+                <li>Alcohol production, sales, or distribution</li>
+                <li>Gambling or casino operations</li>
+                <li>Adult entertainment venues</li>
+                <li>Pork production or sales</li>
+                <li>Interest-based financial institutions</li>
+                <li>Any business dealing in Riba</li>
+            </ul>
+
+            <h4>2. No Interest-Based Financing</h4>
+            <p><strong>Requirement:</strong> No Riba involved in the transaction</p>
+            <p><strong>Verification:</strong> Ensure financing comes from:</p>
+            <ul>
+                <li>Cash purchase (preferred)</li>
+                <li>Islamic financing (Murabaha, Musharakah Mutanaqisah)</li>
+                <li>Shariah-compliant lending institutions</li>
+            </ul>
+
+            <h4>3. Clear Ownership (No Gharar)</h4>
+            <p><strong>Requirement:</strong> Property ownership and title are clear with no excessive uncertainty</p>
+            <p><strong>Verification:</strong></p>
+            <ul>
+                <li>Title search completed and clear</li>
+                <li>No ownership disputes</li>
+                <li>All terms and conditions clearly defined</li>
+                <li>Property boundaries clearly marked</li>
+            </ul>
+
+            <h4>4. Halal Tenant Activities</h4>
+            <p><strong>Requirement:</strong> All tenants/occupants conduct halal business activities</p>
+            <p><strong>Verification:</strong> Screen all current and prospective tenants for Shariah compliance</p>
+
+            <h4>5. Islamic Partnership Agreement</h4>
+            <p><strong>Requirement:</strong> Partnership follows Musharakah or Mudarabah principles</p>
+            <p><strong>Verification:</strong> Agreement includes:</p>
+            <ul>
+                <li>Clear profit-sharing ratios</li>
+                <li>Defined management responsibilities</li>
+                <li>Loss-sharing provisions (proportional to capital)</li>
+                <li>No guaranteed returns</li>
+            </ul>
+
+            <h4>6. Shariah-Compliant Insurance</h4>
+            <p><strong>Requirement:</strong> Insurance coverage follows Islamic principles</p>
+            <p><strong>Preferred:</strong> Takaful (Islamic cooperative insurance)</p>
+            <p><strong>Acceptable:</strong> Conventional insurance only if Takaful unavailable and local law requires insurance</p>
+
+            <h4>7. Equitable Profit/Loss Sharing</h4>
+            <p><strong>Requirement:</strong> Clear and fair profit/loss distribution</p>
+            <p><strong>Verification:</strong> Written agreement with transparent terms</p>
+
+            <h4>8. Halal Exit Strategy</h4>
+            <p><strong>Requirement:</strong> Exit strategy avoids prohibited transactions</p>
+            <p><strong>Verification:</strong> Sale procedures don't involve:</p>
+            <ul>
+                <li>Interest-based buyer financing (seller financing)</li>
+                <li>Sale to buyers for haram purposes</li>
+                <li>Deceptive practices (Gharar)</li>
+            </ul>
+
+            <h3>Analyzing Compliance Status</h3>
+
+            <ol class="step-list">
+                <li>Check each applicable item in the checklist</li>
+                <li>Click <strong>"Analyze Compliance Status"</strong> button</li>
+                <li>Review the compliance score and status</li>
+            </ol>
+
+            <h4>Compliance Score Interpretation</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Score</th>
+                        <th>Status</th>
+                        <th>Action Required</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>100%</td>
+                        <td style="color: #38a169;">✓ Fully Compliant</td>
+                        <td>Proceed to formal Shariah certification</td>
+                    </tr>
+                    <tr>
+                        <td>75-99%</td>
+                        <td style="color: #d69e2e;">⚠ Mostly Compliant</td>
+                        <td>Address remaining items before proceeding</td>
+                    </tr>
+                    <tr>
+                        <td>Below 75%</td>
+                        <td style="color: #e53e3e;">✗ Non-Compliant</td>
+                        <td>Significant issues - consult Shariah scholar</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-box">
+                <strong>Best Practice:</strong> Aim for 100% compliance before proceeding with any investment. Consult with qualified Islamic scholars for items you're uncertain about.
+            </div>
+
+            <h3>Common Compliance Issues & Solutions</h3>
+
+            <h4>Issue: Mixed-Use Property with Some Haram Tenants</h4>
+            <p><strong>Solution:</strong> Terminate haram tenant leases or avoid the property entirely. Mixed halal/haram income is generally not permissible.</p>
+
+            <h4>Issue: Only Conventional Insurance Available</h4>
+            <p><strong>Solution:</strong> If Takaful is unavailable and insurance is legally required, some scholars permit conventional insurance under necessity (darurah), but purify any claim proceeds through charity.</p>
+
+            <h4>Issue: Uncertainty in Property Title</h4>
+            <p><strong>Solution:</strong> Resolve all title issues before purchase. Gharar (excessive uncertainty) makes the transaction invalid.</p>
+
+            <div class="quick-tip">
+                <strong>Quick Tip:</strong> Document your compliance verification process for future reference and potential Shariah board review.
+            </div>
+        </div>
+
+        <!-- Section 6: Partnership Manager -->
+        <div class="section" id="partnership">
+            <h2>6. Partnership Manager</h2>
+
+            <h3>Purpose</h3>
+            <p>The Partnership Manager helps you structure and document Islamic real estate partnerships. It calculates ownership percentages, profit distributions, and generates formal partnership agreements.</p>
+
+            <h3>Setting Up a Partnership</h3>
+
+            <h4>Step 1: Partnership Identification</h4>
+            <ol class="step-list">
+                <li><strong>Partnership Name:</strong> Enter the legal entity name (e.g., "ABC Real Estate Partnership LLC")</li>
+                <li><strong>Investor Name:</strong> Full name of the capital provider</li>
+                <li><strong>Managing Partner Name:</strong> Full name of the managing partner</li>
+            </ol>
+
+            <h4>Step 2: Capital Contributions</h4>
+            <ol class="step-list">
+                <li><strong>Investor Capital:</strong> Amount invested by the capital provider (example: $300,000)</li>
+                <li><strong>Managing Partner Capital:</strong> Amount invested by managing partner (example: $200,000)</li>
+                <li>Click <strong>"Calculate Partnership Structure"</strong> to see ownership percentages</li>
+            </ol>
+
+            <div class="formula">
+                <strong>Ownership Calculation:</strong>
+                Total Capital = Investor Capital + Managing Partner Capital
+                Investor Ownership % = (Investor Capital / Total Capital) × 100
+                Partner Ownership % = (Partner Capital / Total Capital) × 100
+
+                <strong>Example:</strong>
+                Total Capital = $300,000 + $200,000 = $500,000
+                Investor Ownership = ($300,000 / $500,000) × 100 = 60%
+                Partner Ownership = ($200,000 / $500,000) × 100 = 40%
+            </div>
+
+            <h4>Step 3: Profit Distribution Agreement</h4>
+            <ol class="step-list">
+                <li><strong>Investor Profit Share:</strong> Agreed percentage of profits (can differ from ownership)</li>
+                <li><strong>Managing Partner Profit Share:</strong> Remaining percentage (must total 100%)</li>
+            </ol>
+
+            <div class="info-box">
+                <strong>Shariah Principle:</strong> In Musharakah, profit ratios can be negotiated independently of capital contributions. For example, if ownership is 60/40, profits could be split 50/50 or 70/30 based on mutual agreement. However, losses must always be proportional to capital contribution.
+            </div>
+
+            <h4>Step 4: Management Fee Structure (Optional)</h4>
+            <p>Select how the managing partner will be compensated:</p>
+            <ul>
+                <li><strong>No Management Fee:</strong> Partner compensated only through profit share</li>
+                <li><strong>Percentage of Rental Income:</strong> Fixed percentage of monthly rent (e.g., 10%)</li>
+                <li><strong>Fixed Monthly Fee:</strong> Set monthly management fee</li>
+            </ul>
+
+            <div class="warning-box">
+                <strong>Important:</strong> Management fees must be clearly defined and reasonable. Excessive fees may be questioned from a Shariah perspective. The fee structure should reflect actual services provided.
+            </div>
+
+            <h3>Generating Partnership Agreements</h3>
+
+            <h4>Creating a Musharakah Agreement</h4>
+            <ol class="step-list">
+                <li>Complete all partnership details and calculations</li>
+                <li>Click <strong>"Generate Agreement"</strong> button</li>
+                <li>Review the generated Musharakah Partnership Agreement</li>
+                <li>Print or save the document for signatures</li>
+            </ol>
+
+            <h4>Agreement Components</h4>
+            <p>The generated agreement includes:</p>
+            <ul>
+                <li>Bismillah invocation</li>
+                <li>Date and parties identification</li>
+                <li>Partnership structure declaration (Musharakah)</li>
+                <li>Capital contribution details</li>
+                <li>Profit distribution terms</li>
+                <li>Loss distribution provisions</li>
+                <li>Shariah compliance commitments</li>
+                <li>Management responsibilities</li>
+                <li>Duration and termination clauses</li>
+                <li>Signature blocks</li>
+                <li>Legal disclaimer</li>
+            </ul>
+
+            <div class="warning-box">
+                <strong>Legal Notice:</strong> The generated agreement is a template for informational purposes. Before execution, have it reviewed by:
+                <ul>
+                    <li>A qualified Shariah scholar or advisory board</li>
+                    <li>A licensed attorney familiar with Islamic finance</li>
+                    <li>Local legal counsel for jurisdiction-specific requirements</li>
+                </ul>
+            </div>
+
+            <h3>Partnership Models Comparison</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Musharakah</th>
+                        <th>Mudarabah</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Capital Provider</strong></td>
+                        <td>All partners contribute</td>
+                        <td>Only Rabb al-Mal (investor)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Management</strong></td>
+                        <td>All partners may participate</td>
+                        <td>Only Mudarib (manager)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Profit Sharing</strong></td>
+                        <td>Negotiable ratios</td>
+                        <td>Pre-agreed percentage split</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Loss Sharing</strong></td>
+                        <td>Proportional to capital</td>
+                        <td>Capital provider bears financial loss; manager loses time/effort</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Best For</strong></td>
+                        <td>Active co-investors</td>
+                        <td>Passive investors with expert managers</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Best Practices</h3>
+            <ul>
+                <li>Clearly document all agreements in writing before any transaction</li>
+                <li>Ensure all partners understand Islamic finance principles</li>
+                <li>Review partnership terms annually or when circumstances change</li>
+                <li>Maintain transparent financial records accessible to all partners</li>
+                <li>Consult Shariah scholars for complex situations</li>
+                <li>Include dispute resolution mechanisms in agreements</li>
+            </ul>
+
+            <div class="quick-tip">
+                <strong>Quick Tip:</strong> Keep all generated agreements in a secure location. Consider having them notarized for additional legal protection.
+            </div>
+        </div>
+
+        <!-- Section 7: Shariah Compliance -->
+        <div class="section" id="compliance">
+            <h2>7. Shariah Compliance Module</h2>
+
+            <h3>Overview</h3>
+            <p>This module provides tools to verify and maintain Shariah compliance throughout your investment journey, including revenue source verification and Zakat calculation.</p>
+
+            <h3>Core Islamic Finance Principles</h3>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>No Riba (Interest)</h4>
+                    <p>All interest-based transactions are strictly prohibited. Financing must be asset-backed.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>No Gharar (Uncertainty)</h4>
+                    <p>Excessive ambiguity or uncertainty in contracts is not permitted.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>No Haram Activities</h4>
+                    <p>Prohibited industries and activities must be completely avoided.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Asset-Backed</h4>
+                    <p>All investments must be backed by real, tangible assets.</p>
+                </div>
+            </div>
+
+            <h3>Prohibited Property Types</h3>
+            <p>The following property uses are <strong>NOT Shariah-compliant</strong>:</p>
+            <ul>
+                <li>❌ Bars, nightclubs, or establishments selling alcohol</li>
+                <li>❌ Casinos or gambling facilities</li>
+                <li>❌ Conventional banks or interest-based financial institutions</li>
+                <li>❌ Adult entertainment venues</li>
+                <li>❌ Pork production, processing, or sales facilities</li>
+                <li>❌ Any business involving usury (Riba)</li>
+                <li>❌ Weapons manufacturing for offensive purposes</li>
+            </ul>
+
+            <h3>Halal Revenue Verification</h3>
+
+            <h4>Revenue Source Categories</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Compliance Status</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Residential Rental</td>
+                        <td style="color: #38a169;">✓ Halal</td>
+                        <td>Ensure tenants don't use for haram activities</td>
+                    </tr>
+                    <tr>
+                        <td>Halal Commercial Rental</td>
+                        <td style="color: #38a169;">✓ Halal</td>
+                        <td>Screen all commercial tenants</td>
+                    </tr>
+                    <tr>
+                        <td>Office Space Rental</td>
+                        <td style="color: #38a169;">✓ Halal</td>
+                        <td>Verify tenant business is permissible</td>
+                    </tr>
+                    <tr>
+                        <td>Warehouse/Industrial</td>
+                        <td style="color: #38a169;">✓ Halal</td>
+                        <td>Check stored/produced goods are halal</td>
+                    </tr>
+                    <tr>
+                        <td>Mixed Use</td>
+                        <td style="color: #d69e2e;">⚠ Verify Each Component</td>
+                        <td>All components must individually be halal</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Revenue Verification Process</h4>
+            <ol class="step-list">
+                <li>Select the primary revenue source from the dropdown menu</li>
+                <li>Verify that all revenue sources are 100% Shariah-compliant</li>
+                <li>Select "Yes" only if completely certain of halal compliance</li>
+                <li>If "No" or uncertain, seek guidance from a Shariah scholar</li>
+            </ol>
+
+            <div class="warning-box">
+                <strong>⚠️ Mixed Income Warning:</strong> If a property generates both halal and haram income, the majority opinion is that the entire investment is non-compliant. It's not sufficient to simply donate the haram portion.
+            </div>
+
+            <h3>Zakat Calculator</h3>
+
+            <h4>Understanding Zakat on Investment Property</h4>
+            <p>Zakat is a religious obligation on wealth that meets certain criteria. For real estate investments:</p>
+
+            <div class="info-box">
+                <strong>Zakat Basics:</strong>
+                <ul>
+                    <li><strong>Rate:</strong> 2.5% annually on zakatable wealth</li>
+                    <li><strong>Nisab:</strong> Minimum threshold (approx. 85 grams of gold)</li>
+                    <li><strong>Lunar Year:</strong> Calculated on Islamic calendar anniversary</li>
+                </ul>
+            </div>
+
+            <h4>Zakat by Property Purpose</h4>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property Purpose</th>
+                        <th>Zakat Base</th>
+                        <th>Calculation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Rental Income</strong></td>
+                        <td>Net annual rental income</td>
+                        <td>Net Income × 2.5%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Trading/Resale</strong></td>
+                        <td>Current market value</td>
+                        <td>Market Value × 2.5%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Personal Use</strong></td>
+                        <td>Not applicable</td>
+                        <td>No Zakat on property itself</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Using the Zakat Calculator</h4>
+            <ol class="step-list">
+                <li><strong>Annual Net Rental Income:</strong> Enter total yearly rent minus expenses</li>
+                <li><strong>Property Value:</strong> Enter current market value (for trading properties)</li>
+                <li><strong>Property Purpose:</strong> Select rental, trading, or personal use</li>
+                <li>Click <strong>"Calculate Zakat Due"</strong></li>
+            </ol>
+
+            <h4>Example Zakat Calculations</h4>
+
+            <div class="formula">
+                <strong>Example 1 - Rental Property:</strong>
+                Annual Gross Rent: $36,000
+                Operating Expenses: $12,000
+                Net Annual Income: $24,000
+                Zakat Due: $24,000 × 2.5% = $600 per year
+
+                <strong>Example 2 - Trading Property:</strong>
+                Purchase Price: $500,000
+                Current Market Value: $550,000
+                Zakat Due: $550,000 × 2.5% = $13,750 per year
+
+                <strong>Example 3 - Personal Residence:</strong>
+                Property Value: $400,000
+                Zakat Due: $0 (personal use properties exempt)
+            </div>
+
+            <div class="info-box">
+                <strong>Important Considerations:</strong>
+                <ul>
+                    <li>Zakat is only due if total zakatable wealth exceeds Nisab</li>
+                    <li>Calculate on the same date each lunar year</li>
+                    <li>Some scholars require Zakat on rental property value, not just income - consult your local scholar</li>
+                    <li>Debt can reduce zakatable wealth in some opinions</li>
+                </ul>
+            </div>
+
+            <h3>Compliance Certification</h3>
+
+            <p>After verifying all aspects of Shariah compliance:</p>
+            <ol>
+                <li>Document all verification steps</li>
+                <li>Generate a compliance report (see Reports module)</li>
+                <li>Submit to a qualified Shariah advisory board for formal certification</li>
+                <li>Maintain annual reviews to ensure ongoing compliance</li>
+            </ol>
+
+            <div class="warning-box">
+                <strong>Disclaimer:</strong> This platform provides educational and analytical tools. Formal Shariah certification must come from qualified Islamic scholars or recognized Shariah advisory boards. Always consult experts for final rulings.
+            </div>
+        </div>
+
+        <!-- Section 8: Reports & Analytics -->
+        <div class="section" id="reports">
+            <h2>8. Reports & Analytics</h2>
+
+            <h3>Overview</h3>
+            <p>The Reports & Analytics module allows you to generate professional documentation, track investment performance, and export data for your records.</p>
+
+            <h3>Available Report Types</h3>
+
+            <h4>1. Investment Summary Report</h4>
+            <p><strong>Purpose:</strong> Comprehensive overview of your investment analysis</p>
+            <p><strong>Includes:</strong></p>
+            <ul>
+                <li>Property details and purchase price</li>
+                <li>Expected returns and ROI calculations</li>
+                <li>Partnership structure</li>
+                <li>Shariah compliance status</li>
+            </ul>
+            <p><strong>Best Used For:</strong> Presenting to potential investors or partners</p>
+
+            <h4>2. Partnership Agreement</h4>
+            <p><strong>Purpose:</strong> Formal Musharakah or Mudarabah contract</p>
+            <p><strong>Includes:</strong></p>
+            <ul>
+                <li>Partner identification and contact information</li>
+                <li>Capital contributions</li>
+                <li>Profit and loss sharing terms</li>
+                <li>Management responsibilities</li>
+                <li>Shariah compliance commitments</li>
+            </ul>
+            <p><strong>Best Used For:</strong> Legal documentation and execution</p>
+
+            <h4>3. Shariah Compliance Certificate</h4>
+            <p><strong>Purpose:</strong> Documentation of compliance verification</p>
+            <p><strong>Includes:</strong></p>
+            <ul>
+                <li>Checklist of compliance criteria</li>
+                <li>Revenue source verification</li>
+                <li>Statement of Islamic finance principles followed</li>
+            </ul>
+            <p><strong>Best Used For:</strong> Submitting to Shariah advisory boards</p>
+
+            <h4>4. Profit Distribution Statement</h4>
+            <p><strong>Purpose:</strong> Record of profit allocations</p>
+            <p><strong>Includes:</strong></p>
+            <ul>
+                <li>Total profits for the period</li>
+                <li>Distribution to each partner</li>
+                <li>Calculation methodology</li>
+            </ul>
+            <p><strong>Best Used For:</strong> Quarterly or annual reporting to partners</p>
+
+            <h4>5. Zakat Calculation Report</h4>
+            <p><strong>Purpose:</strong> Documentation of religious obligations</p>
+            <p><strong>Includes:</strong></p>
+            <ul>
+                <li>Property purpose and revenue details</li>
+                <li>Zakat calculation methodology</li>
+                <li>Annual Zakat amount due</li>
+            </ul>
+            <p><strong>Best Used For:</strong> Personal records and tax purposes (where applicable)</p>
+
+            <h3>Generating Reports</h3>
+
+            <h4>Step-by-Step Process</h4>
+            <ol class="step-list">
+                <li>Select <strong>Report Type</strong> from the dropdown menu</li>
+                <li>Choose <strong>Report Period</strong> (current, monthly, quarterly, annual)</li>
+                <li>Click <strong>"Generate Report"</strong> button</li>
+                <li>Review the generated report on screen</li>
+                <li>Use <strong>"Print Report"</strong> to create PDF (use browser print → Save as PDF)</li>
+                <li>Or click <strong>"Export Data (JSON)"</strong> to save raw data</li>
+            </ol>
+
+            <h3>Performance Metrics</h3>
+
+            <p>The platform tracks key investment performance indicators:</p>
+
+            <h4>ROI (Return on Investment)</h4>
+            <div class="formula">
+                ROI = (Total Profit / Initial Investment) × 100
+                
+                Example:
+                Initial Investment: $250,000
+                Total Profit: $162,085
+                ROI = ($162,085 / $250,000) × 100 = 64.83%
+            </div>
+
+            <h4>Cash on Cash Return</h4>
+            <div class="formula">
+                Cash on Cash = (Annual Net Income / Cash Invested) × 100
+                
+                Example:
+                Cash Invested: $250,000
+                Annual Net Income: $26,400
+                Cash on Cash = ($26,400 / $250,000) × 100 = 10.56%
+            </div>
+
+            <h4>Shariah Compliance Score</h4>
+            <p>Percentage of compliance criteria met (aim for 100%)</p>
+
+            <h3>Exporting Data</h3>
+
+            <h4>JSON Export Format</h4>
+            <p>When you click "Export Data," the platform generates a JSON file containing:</p>
+            <ul>
+                <li>Export date and timestamp</li>
+                <li>All calculation inputs</li>
+                <li>Calculated results</li>
+                <li>Partnership details</li>
+                <li>Compliance status</li>
+            </ul>
+
+            <p><strong>Use Cases for Exported Data:</strong></p>
+            <ul>
+                <li>Importing into accounting software</li>
+                <li>Backing up your analysis</li>
+                <li>Sharing with financial advisors</li>
+                <li>Creating custom reports in other tools</li>
+            </ul>
+
+            <h3>Printing Reports</h3>
+
+            <div class="info-box">
+                <strong>Print Tips:</strong>
+                <ul>
+                    <li>Use <strong>Print Report</strong> button or browser print function (Ctrl+P / Cmd+P)</li>
+                    <li>Select "Save as PDF" in print dialog for digital copies</li>
+                    <li>Choose "Portrait" orientation for most reports</li>
+                    <li>Ensure "Background graphics" is enabled for full styling</li>
+                    <li>Review print preview before saving/printing</li>
+                </ul>
+            </div>
+
+            <h3>Report Customization Tips</h3>
+            <ul>
+                <li>Add your logo or branding before printing (requires HTML editing)</li>
+                <li>Include additional notes in the report output section</li>
+                <li>Generate reports quarterly for regular partner updates</li>
+                <li>Keep printed reports in a secure filing system</li>
+                <li>Share digital copies via secure, encrypted channels</li>
+            </ul>
+
+            <div class="quick-tip">
+                <strong>Quick Tip:</strong> Create a reports folder on your computer and save all generated PDFs with clear naming conventions (e.g., "Investment_Summary_PropertyA_2025-01.pdf").
+            </div>
+        </div>
+
+        <!-- Section 9: Education -->
+        <div class="section" id="education">
+            <h2>9. Islamic Finance Education</h2>
+
+            <h3>Purpose</h3>
+            <p>The Islamic Finance Guide provides comprehensive educational resources on halal investing principles, helping users understand the foundations of Shariah-compliant real estate investment.</p>
+
+            <h3>Educational Topics Covered</h3>
+
+            <h4>1. Core Principles of Islamic Finance</h4>
+            <p>Detailed explanations of:</p>
+            <ul>
+                <li>Prohibition of Riba (Interest/Usury)</li>
+                <li>Prohibition of Gharar (Excessive Uncertainty)</li>
+                <li>Prohibition of Haram Activities</li>
+                <li>Requirement for Asset-Backed Transactions</li>
+                <li>Principles of Risk and Profit Sharing</li>
+            </ul>
+
+            <h4>2. Islamic Partnership Structures</h4>
+            <p>Comprehensive guides on:</p>
+            <ul>
+                <li><strong>Musharakah:</strong> Joint venture partnerships</li>
+                <li><strong>Mudarabah:</strong> Silent partnerships</li>
+                <li><strong>Ijarah:</strong> Islamic leasing</li>
+                <li>Comparison tables and use cases</li>
+                <li>Real-world application examples</li>
+            </ul>
+
+            <h4>3. Zakat on Investment Property</h4>
+            <p>Detailed information on:</p>
+            <ul>
+                <li>Zakat calculation methods for different property types</li>
+                <li>Nisab thresholds and requirements</li>
+                <li>Scholarly differences and various opinions</li>
+                <li>Practical calculation examples</li>
+            </ul>
+
+            <h4>4. Common Questions & Answers</h4>
+            <p>Addresses frequently asked questions such as:</p>
+            <ul>
+                <li>Can I get a conventional mortgage? (No - alternatives discussed)</li>
+                <li>Is rental income halal? (Yes - with conditions)</li>
+                <li>Can profit sharing differ from capital contribution? (Yes - detailed explanation)</li>
+                <li>What about property insurance requirements?</li>
+            </ul>
+
+            <h3>How to Use the Educational Resources</h3>
+
+            <ol class="step-list">
+                <li>Navigate to the <strong>"Islamic Finance Guide"</strong> tab</li>
+                <li>Read through all sections to build foundational knowledge</li>
+                <li>Refer back to specific sections when questions arise</li>
+                <li>Print the guide for offline reference</li>
+                <li>Share with partners to ensure common understanding</li>
+            </ol>
+
+            <div class="info-box">
+                <strong>Learning Path Recommendation:</strong>
+                <ol>
+                    <li>Start with "Core Principles" to understand fundamentals</li>
+                    <li>Study "Partnership Structures" to choose appropriate model</li>
+                    <li>Review "Zakat" section for religious obligations</li>
+                    <li>Read "Common Questions" for practical clarity</li>
+                    <li>Practice with the calculator tools</li>
+                </ol>
+            </div>
+
+            <h3>Additional Learning Resources</h3>
+
+            <p>For deeper understanding, consider:</p>
+            <ul>
+                <li>Consulting with local Islamic scholars</li>
+                <li>Taking courses on Islamic finance from reputable institutions</li>
+                <li>Reading books by recognized Shariah scholars</li>
+                <li>Attending seminars on halal investing</li>
+                <li>Joining Islamic finance study groups</li>
+            </ul>
+
+            <div class="warning-box">
+                <strong>Important Reminder:</strong> This platform provides general educational content. Islamic jurisprudence includes various valid scholarly opinions. When in doubt, consult qualified scholars who understand both Islamic finance and your local context.
+            </div>
+        </div>
+
+        <!-- Section 10: Formulas -->
+        <div class="section" id="formulas">
+            <h2>10. Calculation Formulas</h2>
+
+            <h3>Understanding the Mathematics</h3>
+            <p>This section provides transparency into all calculations performed by the platform.</p>
+
+            <h3>Investment Return Calculations</h3>
+
+            <h4>Monthly Net Income</h4>
+            <div class="formula">
+                Monthly Net Income = Monthly Rental Income - Monthly Operating Expenses
+                
+                Example:
+                Rental Income: $3,000
+                Operating Expenses: $800
+                Monthly Net Income = $3,000 - $800 = $2,200
+            </div>
+
+            <h4>Annual Net Income</h4>
+            <div class="formula">
+                Annual Net Income = Monthly Net Income × 12
+                
+                Example:
+                Monthly Net Income: $2,200
+                Annual Net Income = $2,200 × 12 = $26,400
+            </div>
+
+            <h4>Future Property Value (with Appreciation)</h4>
+            <div class="formula">
+                Future Value = Purchase Price × (1 + Annual Appreciation Rate)^Years
+                
+                Example:
+                Purchase Price: $500,000
+                Appreciation Rate: 5% (0.05)
+                Years: 5
+                Future Value = $500,000 × (1.05)^5 = $638,140.78
+            </div>
+
+            <h4>Total Property Appreciation</h4>
+            <div class="formula">
+                Total Appreciation = Future Value - Purchase Price
+                
+                Example:
+                Future Value: $638,140.78
+                Purchase Price: $500,000
+                Total Appreciation = $638,140.78 - $500,000 = $138,140.78
+            </div>
+
+            <h4>Total Rental Profit</h4>
+            <div class="formula">
+                Total Rental Profit = Annual Net Income × Investment Duration (years)
+                
+                Example:
+                Annual Net Income: $26,400
+                Duration: 5 years
+                Total Rental Profit = $26,400 × 5 = $132,000
+            </div>
+
+            <h4>Total Combined Profit</h4>
+            <div class="formula">
+                Total Profit = Total Rental Profit + Total Property Appreciation
+                
+                Example:
+                Rental Profit: $132,000
+                Appreciation: $138,140.78
+                Total Profit = $132,000 + $138,140.78 = $270,140.78
+            </div>
+
+            <h3>Partnership Calculations</h3>
+
+            <h4>Ownership Percentage</h4>
+            <div class="formula">
+                Total Capital = Investor Capital + Managing Partner Capital
+                Investor Ownership % = (Investor Capital / Total Capital) × 100
+                Partner Ownership % = (Partner Capital / Total Capital) × 100
+                
+                Example:
+                Investor Capital: $300,000
+                Partner Capital: $200,000
+                Total Capital = $500,000
+                Investor Ownership = ($300,000 / $500,000) × 100 = 60%
+                Partner Ownership = ($200,000 / $500,000) × 100 = 40%
+            </div>
+
+            <h4>Profit Distribution</h4>
+            <div class="formula">
+                Investor Profit = Total Profit × (Investor Profit Share % / 100)
+                Partner Profit = Total Profit × (Partner Profit Share % / 100)
+                
+                Example:
+                Total Profit: $270,140.78
+                Investor Share: 60%
+                Partner Share: 40%
+                Investor Profit = $270,140.78 × 0.60 = $162,084.47
+                Partner Profit = $270,140.78 × 0.40 = $108,056.31
+            </div>
+
+            <h4>Return on Investment (ROI)</h4>
+            <div class="formula">
+                ROI = (Profit Amount / Initial Capital) × 100
+                
+                Example:
+                Investor Profit: $162,084.47
+                Investor Capital: $300,000
+                Investor ROI = ($162,084.47 / $300,000) × 100 = 54.03%
+                
+                Partner Profit: $108,056.31
+                Partner Capital: $200,000
+                Partner ROI = ($108,056.31 / $200,000) × 100 = 54.03%
+            </div>
+
+            <h4>Cash on Cash Return</h4>
+            <div class="formula">
+                Cash on Cash Return = (Annual Net Income / Cash Invested) × 100
+                
+                Example:
+                Annual Net Income: $26,400
+                Cash Invested: $300,000
+                Cash on Cash = ($26,400 / $300,000) × 100 = 8.8%
+            </div>
+
+            <h3>Zakat Calculations</h3>
+
+            <h4>Zakat on Rental Income</h4>
+            <div class="formula">
+                Zakat = Annual Net Rental Income × 0.025 (2.5%)
+                
+                Example:
+                Annual Net Income: $24,000
+                Zakat = $24,000 × 0.025 = $600
+            </div>
+
+            <h4>Zakat on Trading Property</h4>
+            <div class="formula">
+                Zakat = Current Market Value × 0.025 (2.5%)
+                
+                Example:
+                Market Value: $550,000
+                Zakat = $550,000 × 0.025 = $13,750
+            </div>
+
+            <h4>Nisab Threshold</h4>
+            <div class="formula">
+                Nisab ≈ 85 grams of gold OR 595 grams of silver
+                
+                Example (Gold at $60/gram):
+                Nisab = 85 × $60 = $5,100
+                
+                If total zakatable wealth < $5,100, no Zakat is due
+            </div>
+
+            <h3>Compliance Score</h3>
+
+            <h4>Shariah Compliance Percentage</h4>
+            <div class="formula">
+                Compliance Score = (Items Checked / Total Items) × 100
+                
+                Example:
+                Total Checklist Items: 8
+                Items Checked: 7
+                Compliance Score = (7 / 8) × 100 = 87.5%
+            </div>
+
+            <div class="info-box">
+                <strong>Note on Calculations:</strong> All formulas use standard mathematical principles and exclude any interest-based calculations, adhering to Shariah compliance. Results are rounded for display purposes, but underlying calculations maintain full precision.
+            </div>
+        </div>
+
+        <!-- Section 11: Troubleshooting -->
+        <div class="section" id="troubleshooting">
+            <h2>11. Troubleshooting & FAQs</h2>
+
+            <h3>Common Technical Issues</h3>
+
+            <h4>Issue: The platform doesn't load</h4>
+            <p><strong>Solutions:</strong></p>
+            <ul>
+                <li>Ensure you're using a modern browser (Chrome, Firefox, Safari, Edge)</li>
+                <li>Check that JavaScript is enabled in your browser</li>
+                <li>Try opening the file in a different browser</li>
+                <li>Clear your browser cache and reload</li>
+            </ul>
+
+            <h4>Issue: Calculations aren't working</h4>
+            <p><strong>Solutions:</strong></p>
+            <ul>
+                <li>Ensure all required fields are filled in</li>
+                <li>Check that numerical values don't contain letters or special characters</li>
+                <li>Verify that profit share percentages total 100%</li>
+                <li>Click the "Calculate" button - results don't auto-update</li>
+            </ul>
+
+            <h4>Issue: Print function not working properly</h4>
+            <p><strong>Solutions:</strong></p>
+            <ul>
+                <li>Use Ctrl+P (Windows) or Cmd+P (Mac) as alternative</li>
+                <li>Enable "Background graphics" in print settings</li>
+                <li>Select "Save as PDF" for digital copies</li>
+                <li>Try printing from a different browser if issues persist</li>
+            </ul>
+
+            <h4>Issue: Reports appear incomplete</h4>
+            <p><strong>Solutions:</strong></p>
+            <ul>
+                <li>Complete all relevant sections before generating reports</li>
+                <li>Ensure all calculations have been run at least once</li>
+                <li>Check that partnership details are filled in</li>
+                <li>Refresh the page and re-enter data if necessary</li>
+            </ul>
+
+            <h3>Frequently Asked Questions</h3>
+
+            <h4>Q: Do I need internet access to use this platform?</h4>
+            <p><strong>A:</strong> No, the platform runs entirely in your browser offline. Once you have the HTML file, no internet connection is required.</p>
+
+            <h4>Q: Is my data saved automatically?</h4>
+            <p><strong>A:</strong> No, currently the platform doesn't save data between sessions. Use the export function to save your calculations, or print/PDF your results before closing.</p>
+
+            <h4>Q: Can I customize the platform for my organization?</h4>
+            <p><strong>A:</strong> Yes, as an HTML file, you can edit it with any text editor to add your logo, branding, or custom fields. Basic HTML/CSS knowledge is helpful.</p>
+
+            <h4>Q: Are the calculations Shariah-compliant?</h4>
+            <p><strong>A:</strong> Yes, all calculations exclude interest (Riba) and follow Islamic finance principles. However, always get formal certification from qualified Shariah scholars.</p>
+
+            <h4>Q: What browsers are supported?</h4>
+            <p><strong>A:</strong> The platform works on all modern browsers including Chrome, Firefox, Safari, and Edge. Mobile browsers are also supported.</p>
+
+            <h4>Q: Can I use this for commercial properties?</h4>
+            <p><strong>A:</strong> Yes, but ensure all commercial tenants conduct 100% halal business activities. Mixed halal/haram income is generally not permissible.</p>
+
+            <h4>Q: How accurate are the appreciation calculations?</h4>
+            <p><strong>A:</strong> Appreciation calculations use compound interest formula (mathematically, not financially). Actual market performance may vary. Use conservative estimates and run multiple scenarios.</p>
+
+            <h4>Q: Can this replace a Shariah advisor?</h4>
+            <p><strong>A:</strong> No, this platform is an analytical tool. Always consult qualified Islamic scholars for formal rulings, especially for complex situations.</p>
+
+            <h4>Q: What if I find an error in calculations?</h4>
+            <p><strong>A:</strong> Please report any calculation errors to The Balanced Middle Path Academy. Include specific inputs and expected vs. actual results.</p>
+
+            <h4>Q: Can I share this platform with others?</h4>
+            <p><strong>A:</strong> Yes, you may share the HTML file with others. It's designed to help the Muslim community make halal investment decisions.</p>
+
+            <h3>Getting Additional Help</h3>
+
+            <div class="info-box">
+                <strong>For Support:</strong>
+                <ul>
+                    <li>Review this user manual thoroughly</li>
+                    <li>Check the Islamic Finance Guide section</li>
+                    <li>Contact: The Balanced Middle Path Academy, LLC</li>
+                    <li>Email: support@balancedmiddlepath.com (example - update with actual)</li>
+                    <li>Consult local Islamic scholars for Shariah questions</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 12: Glossary -->
+        <div class="section" id="glossary">
+            <h2>12. Islamic Finance Glossary</h2>
+
+            <h3>Key Terms and Definitions</h3>
+
+            <h4>A-G</h4>
+            <dl>
+                <dt class="glossary-term">Appreciation</dt>
+                <dd>The increase in property value over time due to market conditions, improvements, or other factors.</dd>
+
+                <dt class="glossary-term">Darurah</dt>
+                <dd>Necessity or dire need in Islamic law. Some prohibitions may be temporarily lifted under genuine necessity, subject to strict conditions.</dd>
+
+                <dt class="glossary-term">Gharar (غرر)</dt>
+                <dd>Excessive uncertainty or ambiguity in transactions. Islam prohibits contracts with unknown terms, unclear deliverables, or excessive risk.</dd>
+
+                <dt class="glossary-term">Halal (حلال)</dt>
+                <dd>Permissible or lawful according to Islamic law. In finance, refers to Shariah-compliant transactions and investments.</dd>
+
+                <dt class="glossary-term">Haram (حرام)</dt>
+                <dd>Prohibited or unlawful according to Islamic law. Includes interest, gambling, alcohol, and other forbidden activities.</dd>
+            </dl>
+
+            <h4>I-M</h4>
+            <dl>
+                <dt class="glossary-term">Ijarah (إجارة)</dt>
+                <dd>Islamic lease or rental contract where the owner (lessor) allows the tenant (lessee) to use an asset in exchange for rent.</dd>
+
+                <dt class="glossary-term">Mudarabah (مضاربة)</dt>
+                <dd>Silent partnership where one party provides capital (Rabb al-Mal) and another provides expertise and management (Mudarib). Profits are shared according to pre-agreed ratios; capital provider bears financial losses.</dd>
+
+                <dt class="glossary-term">Mudarib (مضارب)</dt>
+                <dd>The managing partner or entrepreneur in a Mudarabah contract who contributes expertise and labor.</dd>
+
+                <dt class="glossary-term">Murabaha (مرابحة)</dt>
+                <dd>Cost-plus financing where the seller discloses the cost and profit margin. Commonly used for Islamic home financing.</dd>
+
+                <dt class="glossary-term">Musharakah (مشاركة)</dt>
+                <dd>Joint venture or partnership where all partners contribute capital and may participate in management. Profits and losses are shared according to agreed ratios.</dd>
+
+                <dt class="glossary-term">Musharakah Mutanaqisah</dt>
+                <dd>Diminishing partnership where one partner gradually buys out the other's share, commonly used for Islamic home financing.</dd>
+            </dl>
+
+            <h4>N-R</h4>
+            <dl>
+                <dt class="glossary-term">Nisab (نصاب)</dt>
+                <dd>The minimum threshold of wealth that makes Zakat obligatory. Approximately equivalent to 85 grams of gold or 595 grams of silver.</dd>
+
+                <dt class="glossary-term">Rabb al-Mal (رب المال)</dt>
+                <dd>The capital provider or investor in a Mudarabah contract.</dd>
+
+                <dt class="glossary-term">Riba (ربا)</dt>
+                <dd>Usury or interest. Strictly prohibited in Islam, referring to any predetermined increase on a loan or debt.</dd>
+
+                <dt class="glossary-term">ROI (Return on Investment)</dt>
+                <dd>A performance measure calculated as (Profit / Investment) × 100. In Islamic finance, must be from halal sources without guaranteed returns.</dd>
+            </dl>
+
+            <h4>S-Z</h4>
+            <dl>
+                <dt class="glossary-term">Shariah (شريعة)</dt>
+                <dd>Islamic law derived from the Quran and Sunnah. In finance, refers to rules governing permissible transactions and investments.</dd>
+
+                <dt class="glossary-term">Shariah Advisory Board</dt>
+                <dd>A group of qualified Islamic scholars who review and certify the Shariah compliance of financial products and transactions.</dd>
+
+                <dt class="glossary-term">Sukuk (صكوك)</dt>
+                <dd>Islamic bonds or certificates that represent ownership in tangible assets, usufruct, or services.</dd>
+
+                <dt class="glossary-term">Takaful (تكافل)</dt>
+                <dd>Islamic insurance based on mutual cooperation and donation, operating as a cooperative rather than conventional insurance.</dd>
+
+                <dt class="glossary-term">Zakat (زكاة)</dt>
+                <dd>Obligatory annual charity, one of the five pillars of Islam. Calculated as 2.5% of zakatable wealth that exceeds the Nisab threshold and has been held for one lunar year.</dd>
+            </dl>
+
+            <div class="info-box">
+                <strong>Note:</strong> Arabic terms are provided with their original spelling for reference. Interpretations may vary among different schools of Islamic jurisprudence.
+            </div>
+        </div>
+
+        <!-- Section 13: Disclaimer -->
+        <div class="section" id="disclaimer">
+            <h2>13. Legal Disclaimer & Contact Information</h2>
+
+            <h3>Important Legal Disclaimers</h3>
+
+            <div class="warning-box">
+                <h4>Educational Purpose Only</h4>
+                <p>This platform and all its contents are provided for <strong>educational and informational purposes only</strong>. The tools, calculators, and resources are designed to help users understand Islamic finance principles and analyze potential real estate investments.</p>
+            </div>
+
+            <div class="warning-box">
+                <h4>Not Professional Advice</h4>
+                <p>This platform does NOT provide:</p>
+                <ul>
+                    <li>Legal advice - consult licensed attorneys</li>
+                    <li>Financial advice - consult certified financial advisors</li>
+                    <li>Shariah rulings - consult qualified Islamic scholars</li>
+                    <li>Tax advice - consult tax professionals</li>
+                    <li>Investment recommendations - conduct your own due diligence</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <h4>Shariah Certification Required</h4>
+                <p>While this platform follows Islamic finance principles, <strong>formal Shariah certification must come from qualified Islamic scholars or recognized Shariah advisory boards</strong>. Do not proceed with investments based solely on this platform's analysis without proper Shariah certification.</p>
+            </div>
+
+            <div class="warning-box">
+                <h4>No Guarantee of Results</h4>
+                <p>All calculations, projections, and estimates are based on assumptions and inputs provided by users. <strong>Actual investment results may vary significantly</strong>. Real estate markets are subject to numerous factors beyond anyone's control. Past performance does not guarantee future results.</p>
+            </div>
+
+            <div class="warning-box">
+                <h4>User Responsibility</h4>
+                <p>Users are solely responsible for:</p>
+                <ul>
+                    <li>Verifying the accuracy of all inputs and calculations</li>
+                    <li>Conducting thorough due diligence on all investments</li>
+                    <li>Seeking professional advice before making investment decisions</li>
+                    <li>Ensuring compliance with all applicable laws and regulations</li>
+                    <li>Obtaining proper Shariah certification for all transactions</li>
+                </ul>
+            </div>
+
+            <h3>Limitation of Liability</h3>
+            <p>The Balanced Middle Path Academy, LLC and all associated parties:</p>
+            <ul>
+                <li>Make no warranties or guarantees about the accuracy, completeness, or reliability of this platform</li>
+                <li>Are not liable for any losses, damages, or adverse outcomes resulting from use of this platform</li>
+                <li>Do not guarantee that the platform is free from errors or will meet specific requirements</li>
+                <li>Reserve the right to modify or discontinue the platform at any time</li>
+            </ul>
+
+            <h3>Scholarly Differences</h3>
+            <p>Islamic jurisprudence includes multiple valid schools of thought and scholarly opinions. This platform attempts to present widely accepted principles, but users should consult scholars from their own tradition for specific rulings. Different scholars may have varying interpretations on matters such as:</p>
+            <ul>
+                <li>Zakat calculation methods for investment properties</li>
+                <li>Permissibility of conventional insurance under darurah (necessity)</li>
+                <li>Specific profit-sharing ratios in partnerships</li>
+                <li>Treatment of mixed-use properties</li>
+            </ul>
+
+            <h3>Privacy & Data</h3>
+            <p>This platform operates entirely in your local browser and does not:</p>
+            <ul>
+                <li>Transmit data to external servers</li>
+                <li>Collect personal information</li>
+                <li>Use cookies or tracking mechanisms</li>
+                <li>Store data on remote databases</li>
+            </ul>
+            <p>All calculations and data remain on your local device. You are responsible for securing any exported data.</p>
+
+            <h3>Copyright & Usage</h3>
+            <p>© 2025 The Balanced Middle Path Academy, LLC. All Rights Reserved.</p>
+            <p>This platform is provided for personal, non-commercial use. You may:</p>
+            <ul>
+                <li>Use it for your own investment analysis</li>
+                <li>Share it with others for educational purposes</li>
+                <li>Print or save reports for your records</li>
+            </ul>
+            <p>You may NOT:</p>
+            <ul>
+                <li>Sell or commercialize this platform</li>
+                <li>Remove copyright or attribution notices</li>
+                <li>Claim it as your own work</li>
+                <li>Distribute modified versions without permission</li>
+            </ul>
+
+            <h3>Contact Information</h3>
+
+            <div class="info-box">
+                <h4>The Balanced Middle Path Academy, LLC</h4>
+                <p><strong>Powered by:</strong> Balanced Middle Path Solutions (BMPS)</p>
+                <p><strong>Founder:</strong> Zaid Adib Ansari</p>
+                <p><strong>Website:</strong> www.balancedmiddlepath.com (update with actual)</p>
+                <p><strong>Email:</strong> info@balancedmiddlepath.com (update with actual)</p>
+                <p><strong>Location:</strong> Malacca, Malaysia</p>
+            </div>
+
+            <h4>For Inquiries About:</h4>
+            <ul>
+                <li><strong>Platform Issues:</strong> Contact technical support</li>
+                <li><strong>Shariah Questions:</strong> Consult qualified Islamic scholars</li>
+                <li><strong>Legal Matters:</strong> Consult licensed attorneys</li>
+                <li><strong>Financial Planning:</strong> Consult certified financial advisors</li>
+                <li><strong>Custom Development:</strong> Contact The Balanced Middle Path Academy for consulting services</li>
+            </ul>
+
+            <h3>Acknowledgments</h3>
+            <p>This platform was developed to serve the Muslim community and promote halal investment practices. May Allah (SWT) accept this effort and make it beneficial for those seeking to grow their wealth through permissible means.</p>
+
+            <div class="success-box" style="text-align: center;">
+                <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                <p><strong>May your investments be blessed and your endeavors successful.</strong></p>
+                <p style="font-style: italic; margin-top: 0.5rem;">The Balanced Middle Path Academy Team</p>
+            </div>
+
+            <h3>Version Information</h3>
+            <p><strong>Platform Version:</strong> 1.0</p>
+            <p><strong>Manual Version:</strong> 1.0</p>
+            <p><strong>Last Updated:</strong> January 2025</p>
+            <p><strong>Next Review:</strong> Recommended annual review for updates</p>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <p><strong>The Balanced Middle Path Academy, LLC</strong></p>
+        <p>Shariah-Compliant Private Real Estate Equity Platform - User Manual</p>
+        <p>Powered by Balanced Middle Path Solutions (BMPS)</p>
+        <p>© 2025 All Rights Reserved</p>
+        <p style="font-size: 0.9rem; margin-top: 1rem;">
+            This manual and platform are for educational purposes only.<br>
+            Always consult qualified professionals for legal, financial, and Shariah advice.
+        </p>
+    </footer>
+
+    <script>
+        // Smooth scroll to top function
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Smooth scroll for TOC links
+        document.querySelectorAll('.toc a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Show/hide back to top button based on scroll position
+        window.addEventListener('scroll', function() {
+            const navButtons = document.querySelector('.navigation-buttons');
+            if (window.scrollY > 300) {
+                navButtons.style.opacity = '1';
+            } else {
+                navButtons.style.opacity = '0.7';
+            }
+        });
+    </script>
+</body>
+</html>
